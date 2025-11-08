@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Range Slider with Min-Max Input</title>
+    <style>
+        #price-range-slider {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            margin-top: 5px;
+            padding: 5px;
+        }
+
+        #range-display {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div id="price-range-slider">
+        <label for="min-price">Minimum Price:</label>
+        <input type="range" id="min-slider" min="0" max="1000" value="0">
+        <input type="number" id="min-input" min="0" max="1000" value="0">
+        
+        <label for="max-price">Maximum Price:</label>
+        <input type="range" id="max-slider" min="0" max="1000" value="1000">
+        <input type="number" id="max-input" min="0" max="1000" value="1000">
+        
+        <div id="range-display">Selected Range: $0 - $1000</div>
+    </div>
+
+    <script>
+        const minSlider = document.getElementById('min-slider');
+        const minInput = document.getElementById('min-input');
+        const maxSlider = document.getElementById('max-slider');
+        const maxInput = document.getElementById('max-input');
+        const rangeDisplay = document.getElementById('range-display');
+
+        
+        function updateDisplay() {
+            rangeDisplay.textContent = Selected Range: $${minSlider.value} - $${maxSlider.value};
+        }
+
+       
+        function updateMinValue() {
+            let minValue = parseInt(minInput.value);
+            if (isNaN(minValue)) minValue = 0;  
+            minValue = Math.max(0, Math.min(minValue, parseInt(maxSlider.value)));  
+            minSlider.value = minValue;
+            minInput.value = minValue;
+            updateDisplay();
+        }
+
+        
+        function updateMaxValue() {
+            let maxValue = parseInt(maxInput.value);
+            if (isNaN(maxValue)) maxValue = 1000;  
+            maxValue = Math.min(1000, Math.max(maxValue, parseInt(minSlider.value)));  
+            maxSlider.value = maxValue;
+            maxInput.value = maxValue;
+            updateDisplay();
+        }
+
+      
+        minSlider.addEventListener('input', () => {
+            minInput.value = minSlider.value;
+            if (parseInt(minSlider.value) > parseInt(maxSlider.value)) {
+                maxSlider.value = minSlider.value; 
+                maxInput.value = maxSlider.value;
+            }
+            updateDisplay();
+        });
+
+        maxSlider.addEventListener('input', () => {
+            maxInput.value = maxSlider.value;
+            if (parseInt(maxSlider.value) < parseInt(minSlider.value)) {
+                minSlider.value = maxSlider.value;  
+                minInput.value = minSlider.value;
+            }
+            updateDisplay();
+        });
+
+        minInput.addEventListener('input', updateMinValue);
+        maxInput.addEventListener('input', updateMaxValue);
+
+       
+        updateDisplay();
+    </script>
+</body>
+</html>
